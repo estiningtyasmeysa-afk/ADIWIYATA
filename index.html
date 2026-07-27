@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Adiwiyata - Sekolah Peduli & Berbudaya Lingkungan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome CDN for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                        },
+                        leaf: {
+                            light: '#84cc16',
+                            DEFAULT: '#65a30d',
+                            dark: '#4d7c0f',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #059669 0%, #16a34a 50%, #65a30d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-slide {
+            transition: opacity 0.8s ease-in-out;
+        }
+        .active-page {
+            display: block !important;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .hidden-page {
+            display: none !important;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- TOP BAR -->
+    <div class="bg-emerald-900 text-emerald-100 text-xs py-2 px-4 border-b border-emerald-800">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <span><i class="fa-solid fa-graduation-cap text-emerald-400 mr-1.5"></i> Website Resmi Program Adiwiyata Sekolah</span>
+                <span class="hidden md:inline text-emerald-400">|</span>
+                <span class="hidden md:inline"><i class="fa-solid fa-earth-asia text-emerald-400 mr-1.5"></i> "Mewujudkan Green School untuk Masa Depan"</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="#kontak" onclick="navigateTo('kontak')" class="hover:text-white transition-colors"><i class="fa-solid fa-phone mr-1"></i> Kontak</a>
+                <span>•</span>
+                <span id="current-date" class="text-emerald-300"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-emerald-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('beranda')">
+                    <div class="w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-emerald-600/30">
+                        <i class="fa-solid fa-leaf text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-extrabold text-xl tracking-tight text-slate-900">ADIWIYATA</div>
+                        <div class="text-xs font-medium text-emerald-600 tracking-wide">SEKOLAH HIJAU & BERBUDAYA</div>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="navigateTo('beranda')" id="nav-beranda" class="nav-btn px-3 py-2 rounded-xl text-sm font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition">Beranda</button>
+                    <button onclick="navigateTo('sejarah')" id="nav-sejarah" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-600 hover:bg-slate-100 transition">Sejarah</button>
+                    <button onclick="navigateTo('tujuan')" id="nav-tujuan" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-600 hover:bg-slate-100 transition">Tujuan</button>
+                    <button onclick="navigateTo('prinsip')" id="nav-prinsip" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-600 hover:bg-slate-100 transition">Prinsip</button>
+                    <button onclick="navigateTo('komponen')" id="nav-komponen" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-600 hover:bg-slate-100 transition">Komponen</button>
+                    <button onclick="navigateTo('kegiatan')" id="nav-kegiatan" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-600 hover:bg-slate-100 transition">Kegiatan</button>
+                    <button onclick="navigateTo('manfaat')" id="nav-manfaat" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-600 hover:bg-slate-100 transition">Manfaat</button>
+                    <button onclick="navigateTo('galeri')" id="nav-galeri" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-600 hover:bg-slate-100 transition">Galeri</button>
+                    <button onclick="navigateTo('prestasi')" id="nav-prestasi" class="nav-btn px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-emerald-600 hover:bg-slate-100 transition">Prestasi</button>
+                    <button onclick="navigateTo('kontak')" id="nav-kontak" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/20 transition">Kontak</button>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" class="lg:hidden text-slate-700 hover:text-emerald-600 p-2 rounded-lg" onclick="toggleMobileMenu()">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button onclick="navigateTo('beranda')" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Halaman 1 – Beranda</button>
+            <button onclick="navigateTo('sejarah')" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Halaman 2 – Sejarah Adiwiyata</button>
+            <button onclick="navigateTo('tujuan')" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Halaman 3 – Tujuan Adiwiyata</button>
+            <button onclick="navigateTo('prinsip')" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Halaman 4 – Prinsip Adiwiyata</button>
+            <button onclick="navigateTo('komponen')" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Halaman 5 – Komponen Adiwiyata</button>
+            <button onclick="navigateTo('kegiatan')" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Halaman 6 – Kegiatan Adiwiyata</button>
+            <button onclick="navigateTo('manfaat')" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Halaman 7 – Manfaat Adiwiyata</button>
+            <button onclick="navigateTo('galeri')" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Halaman 8 – Galeri Kegiatan</button>
+            <button onclick="navigateTo('prestasi')" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Halaman 9 – Prestasi Sekolah</button>
+            <button onclick="navigateTo('kontak')" class="block w-full text-left px-4 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Halaman 10 – Kontak</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- ========================================== -->
+        <!-- PAGE 1: BERANDA -->
+        <!-- ========================================== -->
+        <section id="page-beranda" class="page-content active-page">
+            
+            <!-- Hero Banner Slideshow -->
+            <div class="relative bg-slate-900 text-white overflow-hidden min-h-[560px] flex items-center">
+                <!-- Slides Container -->
+                <div id="hero-slider" class="absolute inset-0 z-0">
+                    <!-- Slide 1 -->
+                    <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-100" style="background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1600&q=80');"></div>
+                    <!-- Slide 2 -->
+                    <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1600&q=80');"></div>
+                    <!-- Slide 3 -->
+                    <div class="hero-slide absolute inset-0 bg-cover bg-center transition-opacity duration-1000 opacity-0" style="background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1516214104703-d870798883c5?auto=format&fit=crop&w=1600&q=80');"></div>
+                </div>
+
+                <!-- Hero Content Overlay -->
+                <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center md:text-left">
+                    <div class="max-w-3xl">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-6 backdrop-blur-md">
+                            <i class="fa-solid fa-seedling"></i> Program Adiwiyata Nasional
+                        </div>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                            Selamat Datang di Website <span class="text-emerald-400">Program Adiwiyata</span>
+                        </h1>
+                        <p class="text-lg sm:text-xl text-slate-200 font-normal leading-relaxed mb-8">
+                            Membangun Generasi Peduli Lingkungan untuk Masa Depan yang Berkelanjutan.
+                        </p>
+                        <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                            <button onclick="navigateTo('sejarah')" class="px-6 py-3.5 rounded-xl font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/30 transition transform hover:-translate-y-0.5">
+                                Pelajari Adiwiyata <i class="fa-solid fa-arrow-right ml-2 text-sm"></i>
+                            </button>
+                            <button onclick="navigateTo('kegiatan')" class="px-6 py-3.5 rounded-xl font-semibold bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20 transition transform hover:-translate-y-0.5">
+                                Lihat Kegiatan <i class="fa-solid fa-calendar-days ml-2 text-sm"></i>
+                            </button>
+                            <button onclick="navigateTo('galeri')" class="px-6 py-3.5 rounded-xl font-semibold bg-white/10 hover:bg-white/20 text-white backdrop-blur-md border border-white/20 transition transform hover:-translate-y-0.5">
+                                Galeri Sekolah <i class="fa-solid fa-images ml-2 text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Controls -->
+                <div class="absolute bottom-6 right-6 z-20 flex gap-2">
+                    <button onclick="prevSlide()" class="w-10 h-10 rounded-full bg-slate-900/60 hover:bg-emerald-600 text-white flex items-center justify-center backdrop-blur border border-white/20 transition">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="nextSlide()" class="w-10 h-10 rounded-full bg-slate-900/60 hover:bg-emerald-600 text-white flex items-center justify-center backdrop-blur border border-white/20 transition">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats Bar -->
+            <div class="bg-emerald-700 text-white py-10 shadow-inner">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                        <div class="p-4 rounded-xl bg-emerald-800/40 border border-emerald-600/30">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-emerald-200 mb-1" id="stat-trees">1,250+</div>
+                            <div class="text-xs sm:text-sm font-medium text-emerald-100">Pohon Ditanam</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-800/40 border border-emerald-600/30">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-emerald-200 mb-1" id="stat-waste">3.8 Ton</div>
+                            <div class="text-xs sm:text-sm font-medium text-emerald-100">Sampah Didaur Ulang</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-800/40 border border-emerald-600/30">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-emerald-200 mb-1" id="stat-energy">35%</div>
+                            <div class="text-xs sm:text-sm font-medium text-emerald-100">Efisiensi Energi</div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-800/40 border border-emerald-600/30">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-emerald-200 mb-1" id="stat-students">100%</div>
+                            <div class="text-xs sm:text-sm font-medium text-emerald-100">Partisipasi Siswa</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Apa itu Adiwiyata Section -->
+            <div class="py-20 bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">Pengenalan Program</span>
+                            <h2 class="text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-6">Apa itu Adiwiyata?</h2>
+                            <p class="text-slate-600 leading-relaxed mb-4 text-base sm:text-lg">
+                                <strong>Adiwiyata</strong> merupakan program yang bertujuan membentuk sekolah yang peduli dan berbudaya lingkungan. Program ini mendorong seluruh warga sekolah untuk menjaga kelestarian lingkungan melalui pembelajaran, pembiasaan, serta partisipasi aktif dalam berbagai kegiatan pelestarian alam.
+                            </p>
+                            <p class="text-slate-600 leading-relaxed mb-6 text-base sm:text-lg">
+                                Program Adiwiyata mengajarkan bahwa menjaga lingkungan adalah tanggung jawab bersama. Dengan lingkungan yang bersih, hijau, sehat, dan nyaman, proses belajar mengajar menjadi lebih berkualitas sekaligus membentuk karakter peserta didik yang bertanggung jawab terhadap alam.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div class="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-100">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i>
+                                    <span class="font-semibold text-slate-800 text-sm">Pembelajaran Berbasis Lingkungan</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-100">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i>
+                                    <span class="font-semibold text-slate-800 text-sm">Pembiasaan Ramah Lingkungan</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-100">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i>
+                                    <span class="font-semibold text-slate-800 text-sm">Partisipasi Aktif Seluruh Warga</span>
+                                </div>
+                                <div class="flex items-center gap-3 p-3.5 rounded-xl bg-emerald-50 border border-emerald-100">
+                                    <i class="fa-solid fa-circle-check text-emerald-600 text-xl"></i>
+                                    <span class="font-semibold text-slate-800 text-sm">Pengelolaan Sampah Terpadu</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="relative">
+                            <div class="relative z-10 rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+                                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="Lingkungan Sekolah Adiwiyata" class="w-full h-[420px] object-cover hover:scale-105 transition duration-500">
+                            </div>
+                            <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-emerald-100 rounded-2xl -z-0"></div>
+                            <div class="absolute -top-6 -left-6 w-32 h-32 bg-lime-100 rounded-2xl -z-0"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 2: SEJARAH ADIWIYATA -->
+        <!-- ========================================== -->
+        <section id="page-sejarah" class="page-content hidden-page py-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="text-center mb-12">
+                    <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-xs tracking-wider uppercase">Halaman 2</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Sejarah Adiwiyata</h2>
+                    <div class="w-20 h-1.5 bg-emerald-500 mx-auto rounded-full"></div>
+                </div>
+
+                <!-- Main Card -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 sm:p-12 border border-slate-100">
+                    <div class="flex flex-col md:flex-row gap-8 items-center mb-10">
+                        <div class="w-full md:w-1/3">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" alt="Sejarah Adiwiyata" class="rounded-2xl shadow-md w-full h-64 object-cover">
+                        </div>
+                        <div class="w-full md:w-2/3 space-y-4">
+                            <p class="text-slate-700 text-lg leading-relaxed">
+                                Program Adiwiyata merupakan program nasional yang dikembangkan untuk meningkatkan kepedulian terhadap lingkungan hidup di lingkungan sekolah. Program ini dilaksanakan melalui kerja sama antara pemerintah dan satuan pendidikan agar tercipta sekolah yang mampu menerapkan prinsip pelestarian lingkungan secara berkelanjutan.
+                            </p>
+                            <p class="text-slate-700 text-lg leading-relaxed">
+                                Seiring perkembangannya, Adiwiyata menjadi salah satu indikator penting dalam membangun karakter peserta didik yang memiliki kesadaran lingkungan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Timeline Milestones -->
+                    <h3 class="text-xl font-bold text-slate-800 mb-6 border-b pb-3"><i class="fa-solid fa-clock-rotate-left text-emerald-600 mr-2"></i>Perkembangan Program Adiwiyata</h3>
+                    <div class="space-y-6 relative before:absolute before:inset-0 before:left-3.5 before:w-0.5 before:bg-emerald-200">
+                        <div class="relative pl-10">
+                            <div class="absolute left-0 top-1 w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shadow">1</div>
+                            <h4 class="font-bold text-slate-900 text-base">Inisiasi & Nota Kesepahaman</h4>
+                            <p class="text-slate-600 text-sm mt-1">Diawali dengan kesepakatan bersama Kementerian Lingkungan Hidup dan Kementerian Pendidikan untuk mendorong pendidikan lingkungan hidup di sekolah-sekolah Indonesia.</p>
+                        </div>
+                        <div class="relative pl-10">
+                            <div class="absolute left-0 top-1 w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shadow">2</div>
+                            <h4 class="font-bold text-slate-900 text-base">Pengembangan Standar Sekolah Hijau</h4>
+                            <p class="text-slate-600 text-sm mt-1">Perumusan 4 komponen utama Adiwiyata untuk dijadikan acuan nasional bagi sekolah tingkat SD, SMP, SMA/SMK di seluruh daerah.</p>
+                        </div>
+                        <div class="relative pl-10">
+                            <div class="absolute left-0 top-1 w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold shadow">3</div>
+                            <h4 class="font-bold text-slate-900 text-base">Implementasi & Gerakan Nasional</h4>
+                            <p class="text-slate-600 text-sm mt-1">Adiwiyata menjadi gerakan budaya sekolah yang melahirkan ribuan Sekolah Adiwiyata Kab/Kota, Provinsi, Nasional, hingga Adiwiyata Mandiri.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 3: TUJUAN ADIWIYATA -->
+        <!-- ========================================== -->
+        <section id="page-tujuan" class="page-content hidden-page py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="text-center mb-12">
+                    <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-xs tracking-wider uppercase">Halaman 3</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Tujuan Adiwiyata</h2>
+                    <p class="text-slate-600 max-w-2xl mx-auto">Program Adiwiyata dirancang dengan target strategis untuk menciptakan iklim belajar yang berwawasan lingkungan.</p>
+                </div>
+
+                <!-- 6 Objective Cards Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Item 1 -->
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-md hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Membentuk Karakter Peduli Lingkungan</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm">Menanamkan nilai-nilai kepedulian dan cinta lingkungan hidup sejak dini kepada seluruh peserta didik.</p>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-md hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-broom"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Menciptakan Sekolah Bersih & Sehat</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm">Mewujudkan kondisi sekolah yang asri, higienis, dan kondusif untuk kegiatan pembelajaran sehari-hari.</p>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-md hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-recycle"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Menumbuhkan Budaya Ramah Lingkungan</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm">Mendorong kebiasaan baik seperti memilah sampah, mengurangi plastik, dan menjaga kebersihan secara spontan.</p>
+                    </div>
+
+                    <!-- Item 4 -->
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-md hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Menghemat Penggunaan Energi & Air</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm">Mengedukasi efisiensi penggunaan listrik, lampu, serta konservasi air bersih di seluruh area sekolah.</p>
+                    </div>
+
+                    <!-- Item 5 -->
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-md hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-smog"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Mengurangi Pencemaran Lingkungan</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm">Meminimalisir limbah padat, emisi, dan limbah kimia melalui pengelolaan sampah dan komposting terpadu.</p>
+                    </div>
+
+                    <!-- Item 6 -->
+                    <div class="bg-white rounded-2xl p-8 border border-slate-100 shadow-md hover:shadow-xl transition duration-300 transform hover:-translate-y-1">
+                        <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-3">Mengembangkan Pembelajaran Berbasis Lingkungan</h3>
+                        <p class="text-slate-600 leading-relaxed text-sm">Mengintegrasikan materi kelestarian lingkungan hidup ke dalam mata pelajaran dan aktivitas ekstrakurikuler.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 4: PRINSIP ADIWIYATA -->
+        <!-- ========================================== -->
+        <section id="page-prinsip" class="page-content hidden-page py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="text-center mb-12">
+                    <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-xs tracking-wider uppercase">Halaman 4</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Prinsip Adiwiyata</h2>
+                    <p class="text-slate-600 max-w-xl mx-auto">Pelaksanaan Program Adiwiyata didasarkan pada dua pilar/prinsip utama berikut.</p>
+                </div>
+
+                <!-- 2 Main Principles Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Prinsip 1 -->
+                    <div class="bg-gradient-to-br from-emerald-600 to-emerald-800 text-white rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 opacity-10 text-white text-9xl">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur border border-white/20 flex items-center justify-center text-3xl mb-6">
+                            <i class="fa-solid fa-handshake-angle text-emerald-300"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">1. Partisipatif</h3>
+                        <p class="text-emerald-100 leading-relaxed text-base mb-6">
+                            Seluruh warga sekolah (kepala sekolah, guru, tenaga kependidikan, siswa, orang tua, hingga masyarakat sekitar) ikut berperan aktif secara kolektif dalam perencanaan, pelaksanaan, dan evaluasi penataan lingkungan sekolah.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-emerald-50">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-300"></i> Gotong royong seluruh elemen sekolah</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-300"></i> Keterlibatan aktif siswa dalam kader lingkungan</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-300"></i> Dukungan komite sekolah & mitra luar</li>
+                        </ul>
+                    </div>
+
+                    <!-- Prinsip 2 -->
+                    <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden">
+                        <div class="absolute -right-8 -bottom-8 opacity-10 text-white text-9xl">
+                            <i class="fa-solid fa-infinity"></i>
+                        </div>
+                        <div class="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur border border-white/20 flex items-center justify-center text-3xl mb-6">
+                            <i class="fa-solid fa-arrows-spin text-lime-400"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">2. Berkelanjutan</h3>
+                        <p class="text-slate-300 leading-relaxed text-base mb-6">
+                            Program tidak hanya dilakukan secara insidental atau jangka pendek, melainkan dilaksanakan secara konsisten dan terus-menerus hingga terbentuk budaya ramah lingkungan yang melekat.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-slate-300">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-lime-400"></i> Rutinitas harian dan mingguan (Jumat Bersih)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-lime-400"></i> Evaluasi berkala mutu lingkungan</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-lime-400"></i> Pembentukan generasi peduli lingkungan berkesinambungan</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 5: KOMPONEN ADIWIYATA -->
+        <!-- ========================================== -->
+        <section id="page-komponen" class="page-content hidden-page py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="text-center mb-12">
+                    <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-xs tracking-wider uppercase">Halaman 5</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Komponen Adiwiyata</h2>
+                    <p class="text-slate-600 max-w-2xl mx-auto">4 komponen utama yang saling mendukung dalam menciptakan sekolah berbudaya lingkungan.</p>
+                </div>
+
+                <!-- 4 Pillars Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Komponen 1 -->
+                    <div class="bg-white rounded-2xl p-8 border-l-4 border-emerald-600 shadow-md hover:shadow-lg transition">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl font-bold flex-shrink-0">1</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2">Kebijakan Sekolah Berbudaya Lingkungan</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-3">Visi, misi, dan aturan sekolah yang memuat perlindungan dan pengelolaan lingkungan hidup secara jelas dan teratur.</p>
+                                <span class="inline-block bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-md font-medium">Contoh: SK Tim Adiwiyata, Aturan Bebas Sampah Plastik</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Komponen 2 -->
+                    <div class="bg-white rounded-2xl p-8 border-l-4 border-emerald-600 shadow-md hover:shadow-lg transition">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl font-bold flex-shrink-0">2</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2">Pelaksanaan Kurikulum Berbasis Lingkungan</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-3">Pengintegrasian isu-isu lingkungan ke dalam mata pelajaran harian serta kegiatan pembelajaran praktik lapangan.</p>
+                                <span class="inline-block bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-md font-medium">Contoh: Modul Daur Ulang, Studi Keanekaragaman Hayati</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Komponen 3 -->
+                    <div class="bg-white rounded-2xl p-8 border-l-4 border-emerald-600 shadow-md hover:shadow-lg transition">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl font-bold flex-shrink-0">3</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2">Kegiatan Lingkungan Berbasis Partisipatif</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-3">Pelibatan aktif komunitas sekolah dalam aksi nyata pelestarian alam serta kolaborasi dengan pihak eksternal.</p>
+                                <span class="inline-block bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-md font-medium">Contoh: Aksiorganik, Kader Kesehatan & Lingkungan</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Komponen 4 -->
+                    <div class="bg-white rounded-2xl p-8 border-l-4 border-emerald-600 shadow-md hover:shadow-lg transition">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl font-bold flex-shrink-0">4</div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-900 mb-2">Pengelolaan Sarana Pendukung Ramah Lingkungan</h3>
+                                <p class="text-slate-600 text-sm leading-relaxed mb-3">Penyediaan dan pemanfaatan fasilitas sarana prasarana yang mendukung efisiensi energi, air, dan penanganan sampah.</p>
+                                <span class="inline-block bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-md font-medium">Contoh: Biopori, Rumah Kompos, Bank Sampah, Solar Panel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 6: KEGIATAN ADIWIYATA -->
+        <!-- ========================================== -->
+        <section id="page-kegiatan" class="page-content hidden-page py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="text-center mb-12">
+                    <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-xs tracking-wider uppercase">Halaman 6</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Kegiatan Adiwiyata</h2>
+                    <p class="text-slate-600 max-w-2xl mx-auto">Rangkaian aksi rutin dan program nyata pembiasaan ramah lingkungan di lingkungan sekolah.</p>
+                </div>
+
+                <!-- 10 Activities List Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition flex gap-4 items-center">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-hands-holding-circle"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">1. Jumat Bersih</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Kerja bakti kebersihan rutin mingguan.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition flex gap-4 items-center">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-tree"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">2. Penanaman Pohon</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Penghijauan area lahan kosong & taman.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition flex gap-4 items-center">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-trash-can"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">3. Pemilahan Sampah</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Pemisahan sampah Organik, Anorganik, B3.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition flex gap-4 items-center">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-piggy-bank"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">4. Bank Sampah</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Pengumpulan & penukaran nilai daur ulang.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition flex gap-4 items-center">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-vial"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">5. Pembuatan Kompos</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Pengolahan dedaunan menjadi pupuk organik.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition flex gap-4 items-center">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-arrows-spin"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">6. Daur Ulang Sampah</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Kreasi hastakarya & barang guna ulang.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition flex gap-4 items-center">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-clover"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">7. Perawatan Taman</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Pemeliharaan kebun TOGA & hidroponik.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition flex gap-4 items-center">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-lightbulb"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">8. Hemat Listrik</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Kampanye matikan sakelar & pencahayaan alami.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition flex gap-4 items-center">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-droplet"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">9. Hemat Air</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Pemanfaatan air wudhu & penampungan hujan.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-sm hover:shadow-md transition flex gap-4 items-center sm:col-span-2 lg:col-span-1">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0"><i class="fa-solid fa-ban"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900">10. Kampanye Bebas Plastik</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">Wajib bawa tumbler & tempat makan sendiri.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 7: MANFAAT ADIWIYATA -->
+        <!-- ========================================== -->
+        <section id="page-manfaat" class="page-content hidden-page py-16">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="text-center mb-12">
+                    <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-xs tracking-wider uppercase">Halaman 7</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Manfaat Adiwiyata</h2>
+                    <p class="text-slate-600 max-w-xl mx-auto">Dampak positif berkesinambungan bagi warga sekolah, lingkungan, dan prestasi.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg flex-shrink-0"><i class="fa-solid fa-leaf"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-lg mb-1">Lingkungan Bersih & Hijau</h4>
+                            <p class="text-slate-600 text-sm">Menjadikan halaman dan sudut sekolah indah, rapi, dan sejuk dipandang mata.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg flex-shrink-0"><i class="fa-solid fa-wind"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-lg mb-1">Udara Lebih Sehat</h4>
+                            <p class="text-slate-600 text-sm">Sirkulasi oksigen segar melimpah berkat suplai pepohonan di taman sekolah.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg flex-shrink-0"><i class="fa-solid fa-face-smile"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-lg mb-1">Kenyamanan Belajar Meningkat</h4>
+                            <p class="text-slate-600 text-sm">Suasana belajar outdoor maupun indoor yang bersih meningkatkan fokus siswa.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg flex-shrink-0"><i class="fa-solid fa-user-shield"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-lg mb-1">Karakter Disiplin Terbentuk</h4>
+                            <p class="text-slate-600 text-sm">Siswa terbiasa membuang sampah pada tempatnya dan mematuhi tata tertib lingkungan.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg flex-shrink-0"><i class="fa-solid fa-hands-praying"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-lg mb-1">Rasa Tanggung Jawab Tumbuh</h4>
+                            <p class="text-slate-600 text-sm">Siswa merasa memiliki dan berkewajiban menjaga kelestarian fasilitas sekolah.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg flex-shrink-0"><i class="fa-solid fa-trash-arrow-up"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-lg mb-1">Mengurangi Volume Sampah</h4>
+                            <p class="text-slate-600 text-sm">Pengurangan limbah ke TPA melalui prinsip 3R (Reduce, Reuse, Recycle).</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg flex-shrink-0"><i class="fa-solid fa-plug"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-lg mb-1">Menghemat Penggunaan Energi</h4>
+                            <p class="text-slate-600 text-sm">Penurunan konsumsi listrik & air berdampak pada efisiensi anggaran operasional.</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-lg flex-shrink-0"><i class="fa-solid fa-trophy"></i></div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-lg mb-1">Meningkatkan Prestasi Sekolah</h4>
+                            <p class="text-slate-600 text-sm">Memperoleh pengakuan resmi pemerintah dan kebanggaan almamater.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 8: GALERI KEGIATAN -->
+        <!-- ========================================== -->
+        <section id="page-galeri" class="page-content hidden-page py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="text-center mb-10">
+                    <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-xs tracking-wider uppercase">Halaman 8</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Galeri Kegiatan</h2>
+                    <p class="text-slate-600 max-w-xl mx-auto">Dokumentasi foto dan video aksi lingkungan warga sekolah.</p>
+                </div>
+
+                <!-- Gallery Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Photo 1 -->
+                    <div class="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer bg-slate-100" onclick="openLightbox('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1200&q=80', 'Penghijauan Sekolah & Penanaman Pohon')">
+                        <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80" alt="Penghijauan Sekolah" class="w-full h-60 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-5 text-white">
+                            <span class="text-emerald-300 font-semibold text-xs">Penghijauan</span>
+                            <h4 class="font-bold text-lg">Penanaman Pohon & Taman</h4>
+                            <p class="text-xs text-slate-300 mt-1"><i class="fa-solid fa-magnifying-glass-plus"></i> Klik untuk memperbesar</p>
+                        </div>
+                    </div>
+
+                    <!-- Photo 2 -->
+                    <div class="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer bg-slate-100" onclick="openLightbox('https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1200&q=80', 'Kerja Bakti Jumat Bersih')">
+                        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=600&q=80" alt="Kerja Bakti" class="w-full h-60 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-5 text-white">
+                            <span class="text-emerald-300 font-semibold text-xs">Kerja Bakti</span>
+                            <h4 class="font-bold text-lg">Jumat Bersih Bersama</h4>
+                            <p class="text-xs text-slate-300 mt-1"><i class="fa-solid fa-magnifying-glass-plus"></i> Klik untuk memperbesar</p>
+                        </div>
+                    </div>
+
+                    <!-- Photo 3 -->
+                    <div class="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer bg-slate-100" onclick="openLightbox('https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=1200&q=80', 'Pemilahan Sampah & Bank Sampah')">
+                        <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=600&q=80" alt="Bank Sampah" class="w-full h-60 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-5 text-white">
+                            <span class="text-emerald-300 font-semibold text-xs">Bank Sampah</span>
+                            <h4 class="font-bold text-lg">Edukasi Pemilahan Sampah</h4>
+                            <p class="text-xs text-slate-300 mt-1"><i class="fa-solid fa-magnifying-glass-plus"></i> Klik untuk memperbesar</p>
+                        </div>
+                    </div>
+
+                    <!-- Photo 4 -->
+                    <div class="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer bg-slate-100" onclick="openLightbox('https://images.unsplash.com/photo-1516214104703-d870798883c5?auto=format&fit=crop&w=1200&q=80', 'Pembuatan Kompos Organik')">
+                        <img src="https://images.unsplash.com/photo-1516214104703-d870798883c5?auto=format&fit=crop&w=600&q=80" alt="Pembuatan Kompos" class="w-full h-60 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-5 text-white">
+                            <span class="text-emerald-300 font-semibold text-xs">Kompos</span>
+                            <h4 class="font-bold text-lg">Pengolahan Kompos Sekolah</h4>
+                            <p class="text-xs text-slate-300 mt-1"><i class="fa-solid fa-magnifying-glass-plus"></i> Klik untuk memperbesar</p>
+                        </div>
+                    </div>
+
+                    <!-- Photo 5 -->
+                    <div class="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer bg-slate-100" onclick="openLightbox('https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80', 'Lomba Kebersihan Kelas')">
+                        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=600&q=80" alt="Lomba Kebersihan" class="w-full h-60 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-5 text-white">
+                            <span class="text-emerald-300 font-semibold text-xs">Kompetisi</span>
+                            <h4 class="font-bold text-lg">Lomba Kebersihan Kelas</h4>
+                            <p class="text-xs text-slate-300 mt-1"><i class="fa-solid fa-magnifying-glass-plus"></i> Klik untuk memperbesar</p>
+                        </div>
+                    </div>
+
+                    <!-- Photo 6 -->
+                    <div class="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer bg-slate-100" onclick="openLightbox('https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=1200&q=80', 'Peringatan Hari Lingkungan Hidup')">
+                        <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=600&q=80" alt="Hari Lingkungan" class="w-full h-60 object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-5 text-white">
+                            <span class="text-emerald-300 font-semibold text-xs">Event</span>
+                            <h4 class="font-bold text-lg">Hari Lingkungan Hidup</h4>
+                            <p class="text-xs text-slate-300 mt-1"><i class="fa-solid fa-magnifying-glass-plus"></i> Klik untuk memperbesar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 9: PRESTASI SEKOLAH -->
+        <!-- ========================================== -->
+        <section id="page-prestasi" class="page-content hidden-page py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="text-center mb-12">
+                    <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-xs tracking-wider uppercase">Halaman 9</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Prestasi & Penghargaan</h2>
+                    <p class="text-slate-600 max-w-xl mx-auto">Bukti komitmen dan dedikasi sekolah dalam pelestarian lingkungan hidup.</p>
+                </div>
+
+                <!-- Award Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Award 1 -->
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-lg text-center flex flex-col items-center">
+                        <div class="w-20 h-20 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-4xl mb-6 shadow-inner">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-1">Tingkat Nasional</span>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-2">Penghargaan Adiwiyata Nasional</h3>
+                        <p class="text-slate-600 text-sm mb-6">Diberikan oleh Kementerian Lingkungan Hidup dan Kehutanan RI atas keberhasilan pengelolaan sekolah ramah lingkungan terpadu.</p>
+                        <div class="mt-auto pt-4 border-t w-full text-slate-400 text-xs font-semibold">Tahun 2024</div>
+                    </div>
+
+                    <!-- Award 2 -->
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-lg text-center flex flex-col items-center">
+                        <div class="w-20 h-20 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-4xl mb-6 shadow-inner">
+                            <i class="fa-solid fa-medal"></i>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-1">Tingkat Provinsi</span>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-2">Penghargaan Adiwiyata Provinsi</h3>
+                        <p class="text-slate-600 text-sm mb-6">Apresiasi Pemerintah Provinsi atas konsistensi pembiasaan budaya hijau di seluruh kompartemen sekolah.</p>
+                        <div class="mt-auto pt-4 border-t w-full text-slate-400 text-xs font-semibold">Tahun 2022</div>
+                    </div>
+
+                    <!-- Award 3 -->
+                    <div class="bg-white rounded-3xl p-8 border border-slate-100 shadow-lg text-center flex flex-col items-center">
+                        <div class="w-20 h-20 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-4xl mb-6 shadow-inner">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider mb-1">Tingkat Kabupaten/Kota</span>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-2">Penghargaan Adiwiyata Kabupaten/Kota</h3>
+                        <p class="text-slate-600 text-sm mb-6">Juara 1 Lomba Sekolah Clean & Green serta Best Bank Sampah Pengelola Limbah Mandiri.</p>
+                        <div class="mt-auto pt-4 border-t w-full text-slate-400 text-xs font-semibold">Tahun 2020</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- PAGE 10: KONTAK -->
+        <!-- ========================================== -->
+        <section id="page-kontak" class="page-content hidden-page py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Page Header -->
+                <div class="text-center mb-12">
+                    <span class="px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-xs tracking-wider uppercase">Halaman 10</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-3 mb-4">Hubungi Kami</h2>
+                    <p class="text-slate-600 max-w-xl mx-auto">Ingin berkonsultasi, studi tiru, atau berkolaborasi dalam Program Adiwiyata? Silakan hubungi kami.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Contact Information Column -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white rounded-3xl p-8 shadow-md border border-slate-100">
+                            <h3 class="text-xl font-bold text-slate-900 mb-6">Informasi Sekolah</h3>
+                            <div class="space-y-5">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-school"></i></div>
+                                    <div>
+                                        <div class="text-xs text-slate-400 font-medium">Nama Sekolah</div>
+                                        <div class="font-bold text-slate-800">SMA Negeri Adiwiyata Cendekia</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-location-dot"></i></div>
+                                    <div>
+                                        <div class="text-xs text-slate-400 font-medium">Alamat</div>
+                                        <div class="font-semibold text-slate-700 text-sm">Jl. Pendidikan Hijau No. 45, Kompleks Edukasi, Kota Mandiri</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-phone"></i></div>
+                                    <div>
+                                        <div class="text-xs text-slate-400 font-medium">Telepon</div>
+                                        <div class="font-semibold text-slate-700 text-sm">(021) 555-0192 / +62 812-3456-7890</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-envelope"></i></div>
+                                    <div>
+                                        <div class="text-xs text-slate-400 font-medium">Email</div>
+                                        <div class="font-semibold text-slate-700 text-sm">adiwiyata@sekolahcendekia.sch.id</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-globe"></i></div>
+                                    <div>
+                                        <div class="text-xs text-slate-400 font-medium">Website</div>
+                                        <div class="font-semibold text-slate-700 text-sm">www.adiwiyata-sekolahcendekia.sch.id</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Social Media Links -->
+                            <div class="mt-8 pt-6 border-t border-slate-100">
+                                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Media Sosial</div>
+                                <div class="flex gap-3">
+                                    <a href="#" class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                                    <a href="#" class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                                    <a href="#" class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+                                    <a href="#" class="w-10 h-10 rounded-xl bg-slate-100 text-slate-600 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition"><i class="fa-brands fa-whatsapp"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form & Map Column -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <!-- Contact Form -->
+                        <div class="bg-white rounded-3xl p-8 shadow-md border border-slate-100">
+                            <h3 class="text-xl font-bold text-slate-900 mb-6">Kirim Pesan & Pertanyaan</h3>
+                            <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase">Nama Lengkap</label>
+                                        <input type="text" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase">Email / No HP</label>
+                                        <input type="text" required placeholder="Alamat email / No WhatsApp" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase">Subjek / Keperluan</label>
+                                    <input type="text" required placeholder="Contoh: Studi Tiru / Kunjungan Lapangan" class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-700 mb-1.5 uppercase">Pesan Anda</label>
+                                    <textarea rows="4" required placeholder="Tuliskan pesan atau pertanyaan seputar Adiwiyata..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"></textarea>
+                                </div>
+                                <button type="submit" class="w-full py-3.5 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-lg shadow-emerald-600/20 transition">
+                                    Kirim Pesan <i class="fa-solid fa-paper-plane ml-2"></i>
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Simulated Interactive Map Container -->
+                        <div class="bg-emerald-900 text-white rounded-3xl p-6 shadow-md relative overflow-hidden h-48 flex items-center justify-center text-center">
+                            <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                            <div class="relative z-10">
+                                <i class="fa-solid fa-map-location-dot text-4xl text-emerald-400 mb-2"></i>
+                                <h4 class="font-bold text-lg">Peta Lokasi Sekolah Adiwiyata</h4>
+                                <p class="text-xs text-emerald-200 mt-1">Area Hijau Terpadu SMAN Adiwiyata Cendekia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-slate-900/90 hidden backdrop-blur-md items-center justify-center p-4">
+        <div class="relative max-w-4xl w-full bg-slate-900 rounded-2xl overflow-hidden shadow-2xl border border-slate-800">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/50 text-white hover:bg-emerald-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Gallery Preview" class="w-full max-h-[75vh] object-contain bg-black">
+            <div class="p-4 bg-slate-900 text-white border-t border-slate-800">
+                <h4 id="lightbox-title" class="font-bold text-lg text-emerald-400">Title</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast-notification" class="fixed bottom-6 right-6 z-50 bg-emerald-600 text-white px-6 py-4 rounded-2xl shadow-2xl hidden items-center gap-3 border border-emerald-400">
+        <i class="fa-solid fa-circle-check text-2xl"></i>
+        <div>
+            <div class="font-bold text-sm">Pesan Berhasil Terkirim!</div>
+            <div class="text-xs text-emerald-100">Terima kasih telah menghubungi Tim Program Adiwiyata.</div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white">
+                        <i class="fa-solid fa-leaf text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold text-white text-base">Program Adiwiyata Sekolah</div>
+                        <div class="text-xs text-slate-400">Generasi Peduli & Berbudaya Lingkungan</div>
+                    </div>
+                </div>
+                <div class="text-xs text-center md:text-right">
+                    <p>&copy; 2026 Program Adiwiyata. Seluruh hak cipta dilindungi.</p>
+                    <p class="text-slate-500 mt-1">Mewujudkan Sekolah Bersih, Hijau, Sehat, dan Berkelanjutan.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set Current Date in Top Bar
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('id-ID', {
+            weekday: 'long',
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+
+        // Navigation Page Switcher
+        function navigateTo(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.remove('active-page');
+                page.classList.add('hidden-page');
+            });
+
+            // Show selected page
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden-page');
+                targetPage.classList.add('active-page');
+            }
+
+            // Update Desktop Nav Active Button State
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('bg-emerald-50', 'text-emerald-700', 'font-semibold');
+                btn.classList.add('text-slate-600');
+            });
+
+            const activeNav = document.getElementById('nav-' + pageId);
+            if (activeNav && pageId !== 'kontak') {
+                activeNav.classList.add('bg-emerald-50', 'text-emerald-700', 'font-semibold');
+                activeNav.classList.remove('text-slate-600');
+            }
+
+            // Close Mobile Menu if Open
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            // Scroll Smoothly to Top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Hero Slider Logic
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.remove('opacity-0');
+                    slide.classList.add('opacity-100');
+                } else {
+                    slide.classList.remove('opacity-100');
+                    slide.classList.add('opacity-0');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        // Auto Advance Slideshow every 5 seconds
+        setInterval(nextSlide, 5000);
+
+        // Lightbox Functions
+        function openLightbox(imgSrc, title) {
+            const modal = document.getElementById('lightbox-modal');
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox-title').innerText = title;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Form Submit & Toast Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const toast = document.getElementById('toast-notification');
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            // Reset Form
+            document.getElementById('contact-form').reset();
+
+            // Hide Toast after 4 seconds
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
